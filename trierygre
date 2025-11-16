@@ -80,34 +80,44 @@ class Memory:
             else:
                 self.lll2.setText("Неправильный ответ")
         else: 
-            print("")
+            qwerrandint = randint(0,len(opross)-1)
+            print(qwerrandint)
+            print(len(opross))
+            opros11 = opross[qwerrandint]
+            wopr = opros11[0]
+            otv1 = opros11[1]
+            otv2 = opros11[2]
+            otv3 = opros11[3]
+            otv4 = opros11[4]
+            rightotv = opros11[5]
+            opross.remove(opross[0])
+            opros1 = Memory(wopr,otv1,otv2,otv3,otv4,rightotv)
+            print(opross)
+            
 
 
 
 
-qwerrandint = 2
-if qwerrandint == 1:
-    opros11 = opross[0]
-    wopr = opros11[0]
-    otv1 = opros11[1]
-    otv2 = opros11[2]
-    otv3 = opros11[3]
-    otv4 = opros11[4]
-    rightotv = opros11[5]
-    opross.remove(opross[0])
-    opros1 = Memory(wopr,otv1,otv2,otv3,otv4,rightotv)
-    print(opross)
-elif qwerrandint == 2:
-    opros11 = opross[1]
-    wopr = opros11[0]
-    otv1 = opros11[1]
-    otv2 = opros11[2]
-    otv3 = opros11[3]
-    otv4 = opros11[4]
-    rightotv = opros11[5]
-    opross.remove(opross[1])
-    opros1 = Memory(wopr,otv1,otv2,otv3,otv4,rightotv)
+qwerrandint = randint(0,len(opross)-1)
+print(len(opross)) 
+print(qwerrandint) 
+opros11 = opross[qwerrandint]
+wopr = opros11[0]
+otv1 = opros11[1]
+otv2 = opros11[2]
+otv3 = opros11[3]
+otv4 = opros11[4]
+rightotv = opros11[5]
+opross.remove(opross[qwerrandint])
+opros1 = Memory(wopr,otv1,otv2,otv3,otv4,rightotv)
+print(opross)
 ##opros1 = Memory('Какой национальности не существует?',"Энцы",'Чулымцы','Смурфы','Алеуты',3)
 Button.clicked.connect(opros1.show_result) 
 opros1.сreate()
+
+
+
+
+
+
 
