@@ -1,0 +1,113 @@
+from PyQt5.QtCore import Qt
+from PyQt5.QtWidgets import (QApplication, QWidget, QHBoxLayout, QVBoxLayout, QGroupBox, QRadioButton, QPushButton, QLabel)
+from random import *
+app = QApplication([])
+main_win = QWidget() 
+
+main_win.resize(500,300)
+
+main_liny = QHBoxLayout()
+
+Button = QPushButton("Ответить")
+
+opross =[['Какой национальности не существует?',"Энцы",'Чулымцы','Смурфы','Алеуты',3],['какого цвета нет на флаге России','беллый','красный','оранжевый','синий',3]]
+
+
+class Memory:
+    def __init__(self,opros,answer1,answer2,answer3,answer4,rightAnswer):
+        self.answer1 = answer1
+        self.answer2 = answer2
+        self.answer3 = answer3
+        self.answer4 = answer4
+        self.rightAnswer = rightAnswer
+        self.opros = opros 
+
+    def сreate(self):
+        ll1 = QLabel(self.opros)
+        
+        self.AAnswer1 = QRadioButton(self.answer1)
+        self.AAnswer2 = QRadioButton(self.answer2)
+        self.AAnswer3 = QRadioButton(self.answer3)
+        self.AAnswer4 = QRadioButton(self.answer4)
+
+        self.GropBox = QGroupBox("Варианты ответов")
+        
+        self.main_liny = QVBoxLayout()
+        linyanswer1 = QVBoxLayout()
+        linyanswer2 = QHBoxLayout()
+        linyanswer3 = QHBoxLayout()
+
+        linyanswer2.addWidget(self.AAnswer1,alignment=Qt.AlignLeft)
+        linyanswer2.addWidget(self.AAnswer2,alignment=Qt.AlignRight)
+        linyanswer3.addWidget(self.AAnswer3,alignment=Qt.AlignLeft)
+        linyanswer3.addWidget(self.AAnswer4,alignment=Qt.AlignRight)
+
+        linyanswer1.addLayout(linyanswer2)
+        linyanswer1.addLayout(linyanswer3)
+
+        self.GropBox.setLayout(linyanswer1)
+        self.main_liny.addWidget(ll1,alignment=Qt.AlignCenter)
+        self.main_liny.addWidget(self.GropBox,alignment=Qt.AlignCenter)
+
+        self.GropBox1 = QGroupBox("Результат теста")
+
+        ####
+        qwerLyni = QVBoxLayout()
+
+        self.GropBox1.setLayout(qwerLyni)
+
+        self.lll1 = QLabel("Правильно/Неправильно")
+        self.lll2 = QLabel("Правильный ответ")
+        self.main_liny.addWidget(self.GropBox1,alignment=Qt.AlignCenter)
+        qwerLyni.addWidget(self.lll1,alignment=Qt.AlignLeft)
+        qwerLyni.addWidget(self.lll2,alignment=Qt.AlignCenter)
+        self.GropBox1.hide()
+        self.main_liny.addWidget(Button,alignment=Qt.AlignCenter)
+
+        ####
+        main_win.setLayout(self.main_liny)
+
+        main_win.show()
+        app.exec_()
+
+    def show_result(self): 
+        if Button.text() == 'Ответить':
+            self.GropBox.hide()
+            Button.setText("Следующий вопрос")
+            self.GropBox1.show() 
+            if self.AAnswer3.isChecked():
+                self.lll2.setText("Правильный ответ")
+            else:
+                self.lll2.setText("Неправильный ответ")
+        else: 
+            print("")
+
+
+
+
+qwerrandint = 2
+if qwerrandint == 1:
+    opros11 = opross[0]
+    wopr = opros11[0]
+    otv1 = opros11[1]
+    otv2 = opros11[2]
+    otv3 = opros11[3]
+    otv4 = opros11[4]
+    rightotv = opros11[5]
+    opross.remove(opross[0])
+    opros1 = Memory(wopr,otv1,otv2,otv3,otv4,rightotv)
+    print(opross)
+elif qwerrandint == 2:
+    opros11 = opross[1]
+    wopr = opros11[0]
+    otv1 = opros11[1]
+    otv2 = opros11[2]
+    otv3 = opros11[3]
+    otv4 = opros11[4]
+    rightotv = opros11[5]
+    opross.remove(opross[1])
+    opros1 = Memory(wopr,otv1,otv2,otv3,otv4,rightotv)
+##opros1 = Memory('Какой национальности не существует?',"Энцы",'Чулымцы','Смурфы','Алеуты',3)
+Button.clicked.connect(opros1.show_result) 
+opros1.сreate()
+
